@@ -15,6 +15,14 @@
     name: rabbitmq-server
     state: started
     enabled: yes
+    
+- name: Install boto3 and botocore
+  ansible.builtin.pip:
+    name:
+      - boto3
+      - botocore
+    state: present
+    executable: pip3.9
 
 - name: add user and set the permissions 
   community.rabbitmq.rabbitmq_user:
